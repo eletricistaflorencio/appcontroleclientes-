@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Florêncio Eletricista - Sistema Profissional com WhatsApp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Header Profissional */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Botão WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+            font-weight: bold;
+            border: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #128C7E;
+        }
+
+        .whatsapp-float img {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Navegação */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: white;
+            padding: 10px;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: #f3f4f6;
+            border: none;
+            padding: 10px 20px;
+            color: #374151;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav button:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Seções */
+        section {
+            display: none;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #1e3c72;
+            border-left: 5px solid #25D366;
+            padding-left: 15px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            margin: 20px 0 15px 0;
+            color: #374151;
+            font-size: 1.2rem;
+        }
+
+        /* Grids */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Formulários */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #25D366;
+            box-shadow: 0 0 0 3px rgba(37,211,102,0.1);
+        }
+
+        /* Tabelas */
+        .tabela {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .tabela th, .tabela td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tabela th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* WhatsApp Card */
+        .whatsapp-card {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fed7aa; color: #92400e; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            section {
+                padding: 20px;
+            }
+            .grid-2col, .grid-3col {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Botão WhatsApp Flutuante -->
+<button class="whatsapp-float pulse" onclick="abrirWhatsAppContato()">
+    <span>📱</span>
+    <span>Fale Conosco no WhatsApp</span>
+</button>
+
+<header>
+    <h1>
+        <span>⚡</span>
+        Florêncio Eletricista
+        <span>🔧</span>
+    </h1>
+    <p>Sistema Profissional de Gestão de Serviços Elétricos</p>
+</header>
+
+<nav id="mainNav">
+    <button onclick="mostrar('dashboard')">📊 Dashboard</button>
+    <button onclick="mostrar('recibo')">🧾 Recibo</button>
+    <button onclick="mostrar('agenda')">📅 Agenda</button>
+    <button onclick="mostrar('clientes')">👥 Clientes</button>
+    <button onclick="mostrar('obras')">🏗️ Obras</button>
+    <button onclick="mostrar('estoque')">📦 Estoque</button>
+    <button onclick="mostrar('calculadora')">🧮 Calculadora</button>
+    <button onclick="mostrar('orcamento')">📄 Orçamento</button>
+    <button onclick="mostrar('whatsapp')">📱 WhatsApp</button>
+    <button onclick="mostrar('configuracoes')">⚙️ Configurações</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+    <h2>📊 Dashboard - Visão Geral</h2>
+    <div class="stats-grid" id="statsGrid"></div>
+    
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 Últimos Serviços</h3>
+            </div>
+            <div id="ultimosServicos"></div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>⚠️ Alertas de Estoque</h3>
+            </div>
+            <div id="alertasEstoqueDashboard"></div>
+        </div>
+    </div>
+</section>
+
+<!-- RECIBO -->
+<section id="recibo">
+    <h2>🧾 Emissão de Recibo Profissional</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>📝 Dados do Recibo</h3>
+            <div class="form-group">
+                <label>Nome do Cliente *</label>
+                <input type="text" id="recCliente" placeholder="Nome completo">
+            </div>
+            <div class="form-group">
+                <label>Telefone (WhatsApp)</label>
+                <input type="tel" id="recTelefone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group">
+                <label>Endereço Completo *</label>
+                <input type="text" id="recEndereco" placeholder="Rua, número, bairro, cidade">
+            </div>
+            <div class="form-group">
+                <label>Descrição do Serviço *</label>
+                <textarea id="recDescricao" rows="4" placeholder="Detalhe todos os serviços prestados..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Valor (R$) *</label>
+                <input type="number" id="recValor" placeholder="0,00" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Data do Pagamento</label>
+                <input type="date" id="recData">
+            </div>
+            <div class="form-group">
+                <label>Forma de Pagamento</label>
+                <select id="recPagamento">
+                    <option value="Dinheiro">💰 Dinheiro</option>
+                    <option value="Pix">📱 Pix</option>
+                    <option value="Cartão">💳 Cartão</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="emitirReciboProfissional()" style="width: 100%;">📄 Gerar Recibo</button>
+            <button class="btn btn-whatsapp" onclick="enviarReciboWhatsApp()" style="width: 100%; margin-top: 10px;">📱 Enviar Recibo por WhatsApp</button>
+        </div>
+        <div id="reciboPreview"></div>
+    </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+    <h2>📅 Agenda de Serviços</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>➕ Novo Agendamento</h3>
+            <div class="form-group">
+                <label>Data</label>
+                <input type="date" id="agendaData">
+            </div>
+            <div class="form-group">
+                <label>Hora</label>
+                <input type="time" id="agendaHora">
+            </div>
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="agendaCliente"></select>
+            </div>
+            <div class="form-group">
+                <label>Serviço</label>
+                <textarea id="agendaServico" rows="3" placeholder="Descrição do serviço"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="salvarAgendamento()" style="width: 100%;">💾 Salvar Agenda</button>
+        </div>
+        <div class="card">
+            <h3>📋 Próximos Compromissos</h3>
+            <div id="listaAgenda"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes">
+    <h2>👥 Gestão de Clientes</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>➕ Novo Cliente</h3>
+            <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" id="clienteNome">
+            </div>
+            <div class="form-group">
+                <label>Telefone (WhatsApp)</label>
+                <input type="tel" id="clienteTelefone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="clienteEmail">
+            </div>
+            <div class="form-group">
+                <label>Endereço</label>
+                <input type="text" id="clienteEndereco">
+            </div>
+            <button class="btn btn-primary" onclick="cadastrarClienteProfissional()" style="width: 100%;">💾 Cadastrar Cliente</button>
+        </div>
+        <div class="card">
+            <h3>📋 Lista de Clientes</h3>
+            <div id="listaClientes"></div>
+        </div>
+    </div>
+</section>
+
+<!-- OBRAS -->
+<section id="obras">
+    <h2>🏗️ Gestão de Obras</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>➕ Nova Obra</h3>
+            <div class="form-group">
+                <label>Nome da Obra</label>
+                <input type="text" id="obraNome">
+            </div>
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="obraCliente"></select>
+            </div>
+            <div class="form-group">
+                <label>Data de Início</label>
+                <input type="date" id="obraInicio">
+            </div>
+            <button class="btn btn-primary" onclick="criarObraProfissional()" style="width: 100%;">🏗️ Criar Obra</button>
+        </div>
+        <div class="card">
+            <h3>📋 Obras em Andamento</h3>
+            <div id="listaObras"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTOQUE -->
+<section id="estoque">
+    <h2>📦 Controle de Estoque</h2>
+    <div class="card">
+        <h3>➕ Adicionar ao Estoque</h3>
+        <div class="grid-3col">
+            <div class="form-group">
+                <label>Material</label>
+                <select id="estoqueMaterial">
+                    <option value="Cabo 1.5mm² (100m)">Cabo 1.5mm² (100m)</option>
+                    <option value="Cabo 2.5mm² (100m)">Cabo 2.5mm² (100m)</option>
+                    <option value="Cabo 4mm² (100m)">Cabo 4mm² (100m)</option>
+                    <option value="Disjuntor 20A">Disjuntor 20A</option>
+                    <option value="Tomada 10A">Tomada 10A</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Quantidade</label>
+                <input type="number" id="estoqueQuantidade" placeholder="Quantidade" step="1">
+            </div>
+            <div class="form-group">
+                <label>Preço (R$)</label>
+                <input type="number" id="estoquePreco" placeholder="0,00" step="0.01">
+            </div>
+        </div>
+        <button class="btn btn-primary" onclick="adicionarEstoque()" style="width: 100%;">➕ Adicionar ao Estoque</button>
+    </div>
+    <div class="card">
+        <h3>📋 Estoque Atual</h3>
+        <div id="tabelaEstoque"></div>
+    </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+    <h2>🧮 Calculadora de Serviços</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>💰 Cálculo</h3>
+            <div class="form-group">
+                <label>Valor da Hora (R$)</label>
+                <input type="number" id="calcValorHora" placeholder="0,00" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Horas Trabalhadas</label>
+                <input type="number" id="calcHoras" placeholder="0" step="0.5">
+            </div>
+            <div class="form-group">
+                <label>Materiais (R$)</label>
+                <input type="number" id="calcMateriais" placeholder="0,00" step="0.01">
+            </div>
+            <button class="btn btn-primary" onclick="calcularServicoProfissional()" style="width: 100%;">🔢 Calcular</button>
+        </div>
+        <div class="card">
+            <h3>📊 Resultado</h3>
+            <div id="resultadoCalculo" class="card" style="background: #f0fdf4;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+    <h2>📄 Orçamento Profissional</h2>
+    <div class="card">
+        <div class="grid-2col">
+            <div class="form-group">
+                <label>Cliente</label>
+                <select id="orcClienteSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Validade</label>
+                <input type="date" id="orcValidade">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="orcDescricao" rows="3" placeholder="Detalhamento do serviço..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Valor Total (R$)</label>
+            <input type="number" id="orcValor" placeholder="0,00" step="0.01">
+        </div>
+        <button class="btn btn-primary" onclick="gerarOrcamentoProfissional()" style="width: 100%;">📄 Gerar Orçamento</button>
+        <button class="btn btn-whatsapp" onclick="enviarOrcamentoWhatsApp()" style="width: 100%; margin-top: 10px;">📱 Enviar Orçamento por WhatsApp</button>
+        <div id="orcamentoPreview" style="margin-top: 20px;"></div>
+    </div>
+</section>
+
+<!-- WHATSAPP -->
+<section id="whatsapp">
+    <h2>📱 Central WhatsApp</h2>
+    
+    <div class="grid-2col">
+        <div class="card whatsapp-card" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
+            <h3 style="color: white;">📱 Enviar Mensagem Rápida</h3>
+            <div class="form-group">
+                <label style="color: white;">Número do Cliente</label>
+                <input type="tel" id="whatsNumero" placeholder="(11) 99999-9999" style="background: white;">
+            </div>
+            <div class="form-group">
+                <label style="color: white;">Mensagem</label>
+                <textarea id="whatsMensagem" rows="4" placeholder="Digite sua mensagem..." style="background: white;"></textarea>
+            </div>
+            <button class="btn" onclick="enviarMensagemWhatsApp()" style="background: white; color: #25D366; width: 100%;">📤 Enviar Mensagem</button>
+        </div>
+        
+        <div class="card">
+            <h3>📋 Templates de Mensagens</h3>
+            <div class="form-group">
+                <button class="btn btn-whatsapp" onclick="usarTemplate('confirmacao')" style="width: 100%; margin-bottom: 10px;">✅ Confirmação de Agendamento</button>
+                <button class="btn btn-whatsapp" onclick="usarTemplate('lembrete')" style="width: 100%; margin-bottom: 10px;">⏰ Lembrete de Serviço</button>
+                <button class="btn btn-whatsapp" onclick="usarTemplate('orcamento')" style="width: 100%; margin-bottom: 10px;">📄 Envio de Orçamento</button>
+                <button class="btn btn-whatsapp" onclick="usarTemplate('recibo')" style="width: 100%; margin-bottom: 10px;">🧾 Recibo Enviado</button>
+                <button class="btn btn-whatsapp" onclick="usarTemplate('satisfacao')" style="width: 100%;">⭐ Pesquisa de Satisfação</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3>📊 Histórico de Disparos</h3>
+        <div id="historicoWhatsApp"></div>
+    </div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section id="configuracoes">
+    <h2>⚙️ Configurações do Sistema</h2>
+    <div class="grid-2col">
+        <div class="card">
+            <h3>🏢 Dados da Empresa</h3>
+            <div class="form-group">
+                <label>Nome da Empresa</label>
+                <input type="text" id="configNome" value="Florêncio Eletricista">
+            </div>
+            <div class="form-group">
+                <label>WhatsApp Business</label>
+                <input type="tel" id="configWhatsApp" placeholder="(11) 99999-9999" value="5511999999999">
+            </div>
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="text" id="configTelefone" value="(11) 99999-9999">
+            </div>
+            <button class="btn btn-primary" onclick="salvarConfiguracoes()" style="width: 100%;">💾 Salvar Configurações</button>
+        </div>
+        <div class="card">
+            <h3>🔄 Backup</h3>
+            <button class="btn btn-success" onclick="exportarDados()" style="width: 100%; margin-bottom: 10px;">📤 Exportar Dados</button>
+            <input type="file" id="importarArquivo" accept=".json" style="display: none;">
+            <button class="btn btn-warning" onclick="document.getElementById('importarArquivo').click()" style="width: 100%;">📥 Importar Dados</button>
+        </div>
+    </div>
+</section>
+
+<footer style="text-align: center; padding: 20px; color: #666;">
+    <p>© 2026 Florêncio Eletricista - Sistema Profissional com WhatsApp Integration</p>
+</footer>
+
+<script>
+    // Estruturas de dados
+    let clientes = [];
+    let agenda = [];
+    let obras = [];
+    let estoque = [];
+    let servicos = [];
+    let historicoWhats = [];
+    let config = {};
+
+    // Inicialização
+    function init() {
+        carregarDados();
+        atualizarSelects();
+        atualizarDashboard();
+        renderizarAgenda();
+        renderizarClientes();
+        renderizarObras();
+        renderizarEstoque();
+        renderizarHistoricoWhats();
+        definirDataPadrao();
+        mostrar('dashboard');
+    }
+
+    function carregarDados() {
+        const stored = localStorage.getItem('florencio_sistema');
+        if (stored) {
+            const data = JSON.parse(stored);
+            clientes = data.clientes || [];
+            agenda = data.agenda || [];
+            obras = data.obras || [];
+            estoque = data.estoque || [];
+            servicos = data.servicos || [];
+            historicoWhats = data.historicoWhats || [];
+            config = data.config || {};
+        }
+        
+        if (clientes.length === 0) {
+            clientes.push({
+                id: Date.now(),
+                nome: "João Silva",
+                telefone: "11999991234",
+                email: "joao@email.com",
+                endereco: "Rua das Flores, 123"
+            });
+        }
+        
+        if (estoque.length === 0) {
+            estoque.push(
+                { id: Date.now(), nome: "Cabo 2.5mm² (100m)", quantidade: 5, preco: 189.90 },
+                { id: Date.now()+1, nome: "Disjuntor 20A", quantidade: 10, preco: 45.90 }
+            );
+        }
+        
+        if (!config.whatsapp) {
+            config.whatsapp = "5511999999999";
+        }
+        
+        salvarDados();
+    }
+
+    function salvarDados() {
+        const data = { clientes, agenda, obras, estoque, servicos, historicoWhats, config };
+        localStorage.setItem('florencio_sistema', JSON.stringify(data));
+    }
+
+    // ==================== FUNÇÕES WHATSAPP ====================
+    
+    function formatarTelefone(telefone) {
+        let numero = telefone.replace(/\D/g, '');
+        if (numero.startsWith('55')) {
+            numero = numero.substring(2);
+        }
+        if (numero.length === 11) {
+            return `55${numero}`;
+        }
+        if (numero.length === 10) {
+            return `55${numero}`;
+        }
+        return `55${numero}`;
+    }
+
+    function abrirWhatsApp(numero, mensagem) {
+        const numeroFormatado = formatarTelefone(numero);
+        const mensagemCodificada = encodeURIComponent(mensagem);
+        const url = `https://wa.me/${numeroFormatado}?text=${mensagemCodificada}`;
+        window.open(url, '_blank');
+        
+        // Registrar no histórico
+        historicoWhats.unshift({
+            id: Date.now(),
+            numero,
+            mensagem: mensagem.substring(0, 100) + (mensagem.length > 100 ? '...' : ''),
+            data: new Date().toLocaleString('pt-BR'),
+            tipo: 'mensagem'
+        });
+        if (historicoWhats.length > 50) historicoWhats.pop();
+        salvarDados();
+        renderizarHistoricoWhats();
+    }
+
+    function abrirWhatsAppContato() {
+        const numero = config.whatsapp || "5511999999999";
+        const mensagem = "Olá! Gostaria de mais informações sobre os serviços elétricos.";
+        abrirWhatsApp(numero, mensagem);
+    }
+
+    function enviarMensagemWhatsApp() {
+        const numero = document.getElementById('whatsNumero').value;
+        const mensagem = document.getElementById('whatsMensagem').value;
+        
+        if (!numero) {
+            alert('❌ Digite o número do cliente');
+            return;
+        }
+        if (!mensagem) {
+            alert('❌ Digite a mensagem');
+            return;
+        }
+        
+        abrirWhatsApp(numero, mensagem);
+        document.getElementById('whatsMensagem').value = '';
+    }
+
+    function enviarReciboWhatsApp() {
+        const cliente = document.getElementById('recCliente').value;
+        const telefone = document.getElementById('recTelefone').value;
+        const valor = document.getElementById('recValor').value;
+        
+        if (!cliente || !telefone) {
+            alert('❌ Preencha o nome e telefone do cliente primeiro');
+            return;
+        }
+        
+        const mensagem = `🧾 *FLORÊNCIO ELETRICISTA*\n\nOlá *${cliente}*, tudo bem?\n\nSegue seu recibo de pagamento:\n\n💰 Valor: R$ ${parseFloat(valor).toFixed(2)}\n📅 Data: ${new Date().toLocaleDateString('pt-BR')}\n\nAgradecemos pela confiança!\n*Florêncio Eletricista* ⚡`;
+        
+        abrirWhatsApp(telefone, mensagem);
+    }
+
+    function enviarOrcamentoWhatsApp() {
+        const clienteSelect = document.getElementById('orcClienteSelect');
+        const clienteId = clienteSelect.value;
+        const cliente = clientes.find(c => c.id == clienteId);
+        const valor = document.getElementById('orcValor').value;
+        const descricao = document.getElementById('orcDescricao').value;
+        
+        if (!cliente || !cliente.telefone) {
+            alert('❌ Selecione um cliente que tenha telefone cadastrado');
+            return;
+        }
+        
+        const mensagem = `📄 *ORÇAMENTO - FLORÊNCIO ELETRICISTA*\n\nOlá *${cliente.nome}*, tudo bem?\n\nSegue orçamento para os serviços solicitados:\n\n📋 *Descrição:* ${descricao}\n💰 *Valor:* R$ ${parseFloat(valor).toFixed(2)}\n📅 *Validade:* ${document.getElementById('orcValidade').value || '30 dias'}\n\n✅ Aguardo seu retorno!\n\n*Florêncio Eletricista* ⚡\n📞 ${config.telefone || '(11) 99999-9999'}`;
+        
+        abrirWhatsApp(cliente.telefone, mensagem);
+    }
+
+    function usarTemplate(tipo) {
+        const numero = prompt('Digite o número do cliente (com DDD):');
+        if (!numero) return;
+        
+        let mensagem = '';
+        switch(tipo) {
+            case 'confirmacao':
+                mensagem = `✅ *CONFIRMAÇÃO DE AGENDAMENTO*\n\nOlá! Seu serviço foi agendado com sucesso.\n\nData: Hoje\nHorário: Conforme combinado\n\n*Florêncio Eletricista* ⚡`;
+                break;
+            case 'lembrete':
+                mensagem = `⏰ *LEMBRETE DE SERVIÇO*\n\nLembrando que temos um serviço agendado para hoje!\n\nEstarei aí no horário combinado.\n\nQualquer dúvida, estou à disposição.\n\n*Florêncio Eletricista* ⚡`;
+                break;
+            case 'orcamento':
+                mensagem = `📄 *ORÇAMENTO*\n\nOlá! Segue o orçamento solicitado.\n\nValor: R$ 0,00 (a confirmar)\nPrazo: 30 dias\n\nAguardando seu retorno.\n\n*Florêncio Eletricista* ⚡`;
+                break;
+            case 'recibo':
+                mensagem = `🧾 *RECIBO DE PAGAMENTO*\n\nOlá! Segue comprovante de pagamento.\n\nValor: R$ 0,00\nStatus: PAGO ✅\n\nAgradecemos pela confiança!\n\n*Florêncio Eletricista* ⚡`;
+                break;
+            case 'satisfacao':
+                mensagem = `⭐ *PESQUISA DE SATISFAÇÃO*\n\nOlá! Como foi sua experiência com nossos serviços?\n\nPor favor, avalie de 0 a 10: ______\n\nSeu feedback é muito importante!\n\n*Florêncio Eletricista* ⚡`;
+                break;
+        }
+        
+        abrirWhatsApp(numero, mensagem);
+    }
+
+    function renderizarHistoricoWhats() {
+        const container = document.getElementById('historicoWhatsApp');
+        if (!container) return;
+        
+        container.innerHTML = historicoWhats.slice(0, 10).map(h => `
+            <div class="card" style="margin-bottom: 10px;">
+                <div><strong>📱 Para:</strong> ${h.numero}</div>
+                <div><strong>💬 Mensagem:</strong> ${escapeHtml(h.mensagem)}</div>
+                <div><strong>📅 Data:</strong> ${h.data}</div>
+            </div>
+        `).join('') || '<p>Nenhum disparo realizado ainda</p>';
+    }
+
+    // ==================== FUNÇÕES EXISTENTES ====================
+    
+    function atualizarDashboard() {
+        const stats = document.getElementById('statsGrid');
+        if (stats) {
+            stats.innerHTML = `
+                <div class="stat-card"><div class="number">${clientes.length}</div><div class="label">👥 Clientes</div></div>
+                <div class="stat-card"><div class="number">${obras.filter(o => o.status !== 'finalizada').length}</div><div class="label">🏗️ Obras Ativas</div></div>
+                <div class="stat-card"><div class="number">${estoque.reduce((s, e) => s + e.quantidade, 0)}</div><div class="label">📦 Itens</div></div>
+                <div class="stat-card"><div class="number">${historicoWhats.length}</div><div class="label">📱 Msg WhatsApp</div></div>
+            `;
+        }
+        
+        const ultimos = document.getElementById('ultimosServicos');
+        if (ultimos) {
+            ultimos.innerHTML = agenda.slice(0, 5).map(a => `
+                <div class="card" style="margin-bottom: 10px;">
+                    <strong>${escapeHtml(a.clienteNome || 'Cliente')}</strong><br>
+                    ${a.data} às ${a.hora}
+                </div>
+            `).join('') || '<p>Nenhum serviço agendado</p>';
+        }
+        
+        const alertas = document.getElementById('alertasEstoqueDashboard');
+        if (alertas) {
+            const baixoEstoque = estoque.filter(e => e.quantidade < 5);
+            alertas.innerHTML = baixoEstoque.map(e => `
+                <div class="card" style="margin-bottom: 10px; border-left: 4px solid #ef4444;">
+                    ⚠️ ${e.nome}: ${e.quantidade} unidades
+                </div>
+            `).join('') || '<p>✅ Estoque adequado</p>';
+        }
+    }
+
+    function emitirReciboProfissional() {
+        const cliente = document.getElementById('recCliente').value;
+        const endereco = document.getElementById('recEndereco').value;
+        const descricao = document.getElementById('recDescricao').value;
+        const valor = parseFloat(document.getElementById('recValor').value);
+        const data = document.getElementById('recData').value;
+        const pagamento = document.getElementById('recPagamento').value;
+        
+        if (!cliente || !endereco || !descricao || isNaN(valor)) {
+            alert('❌ Preencha todos os campos obrigatórios');
+            return;
+        }
+        
+        const numRecibo = Math.floor(Math.random() * 100000);
+        const dataFormatada = new Date(data).toLocaleDateString('pt-BR');
+        
+        const preview = document.getElementById('reciboPreview');
+        if (preview) {
+            preview.innerHTML = `
+                <div class="card">
+                    <h3 style="text-align: center;">🧾 RECIBO Nº ${numRecibo}</h3>
+                    <p><strong>Cliente:</strong> ${escapeHtml(cliente)}</p>
+                    <p><strong>Endereço:</strong> ${escapeHtml(endereco)}</p>
+                    <p><strong>Data:</strong> ${dataFormatada}</p>
+                    <p><strong>Pagamento:</strong> ${pagamento}</p>
+                    <p><strong>Descrição:</strong> ${escapeHtml(descricao)}</p>
+                    <div style="font-size: 1.3rem; text-align: center; margin: 20px 0;">💰 R$ ${valor.toFixed(2)}</div>
+                    <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                        <div>____________________<br>Florêncio</div>
+                        <div>____________________<br>Cliente</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        servicos.push({ id: Date.now(), cliente, valor, data, descricao });
+        salvarDados();
+    }
+
+    function salvarAgendamento() {
+        const data = document.getElementById('agendaData').value;
+        const hora = document.getElementById('agendaHora').value;
+        const clienteId = document.getElementById('agendaCliente').value;
+        const servico = document.getElementById('agendaServico').value;
+        
+        if (!data || !hora || !clienteId || !servico) return alert('Preencha todos os campos');
+        
+        const cliente = clientes.find(c => c.id == clienteId);
+        agenda.push({
+            id: Date.now(),
+            data, hora,
+            clienteId: parseInt(clienteId),
+            clienteNome: cliente ? cliente.nome : 'Cliente',
+            servico
+        });
+        
+        salvarDados();
+        renderizarAgenda();
+        atualizarDashboard();
+        alert('✅ Agendamento salvo!');
+    }
+
+    function renderizarAgenda() {
+        const container = document.getElementById('listaAgenda');
+        if (!container) return;
+        container.innerHTML = agenda.map(a => `
+            <div class="card" style="margin-bottom: 10px;">
+                <strong>${escapeHtml(a.clienteNome)}</strong><br>
+                ${a.data} às ${a.hora}<br>
+                ${escapeHtml(a.servico)}
+            </div>
+        `).join('') || '<p>Nenhum agendamento</p>';
+    }
+
+    function cadastrarClienteProfissional() {
+        const nome = document.getElementById('clienteNome').value;
+        const telefone = document.getElementById('clienteTelefone').value;
+        const email = document.getElementById('clienteEmail').value;
+        const endereco = document.getElementById('clienteEndereco').value;
+        
+        if (!nome) return alert('Nome é obrigatório');
+        
+        clientes.push({
+            id: Date.now(),
+            nome, telefone, email, endereco
+        });
+        
+        salvarDados();
+        renderizarClientes();
+        atualizarSelects();
+        atualizarDashboard();
+        alert('✅ Cliente cadastrado!');
+    }
+
+    function renderizarClientes() {
+        const container = document.getElementById('listaClientes');
+        if (!container) return;
+        container.innerHTML = clientes.map(c => `
+            <div class="card" style="margin-bottom: 10px;">
+                <strong>${escapeHtml(c.nome)}</strong><br>
+                📞 ${c.telefone || 'Não informado'}<br>
+                📧 ${c.email || 'Não informado'}<br>
+                📍 ${c.endereco || 'Não informado'}
+                <button class="btn btn-whatsapp" style="margin-top: 10px;" onclick="enviarMsgCliente('${c.telefone}', '${escapeHtml(c.nome)}')">📱 WhatsApp</button>
+            </div>
+        `).join('') || '<p>Nenhum cliente</p>';
+    }
+
+    function enviarMsgCliente(telefone, nome) {
+        if (!telefone) {
+            alert('Cliente não tem telefone cadastrado');
+            return;
+        }
+        const mensagem = `Olá *${nome}*, tudo bem?\n\nAqui é da *Florêncio Eletricista* ⚡\n\nComo posso ajudá-lo hoje?`;
+        abrirWhatsApp(telefone, mensagem);
+    }
+
+    function criarObraProfissional() {
+        const nome = document.getElementById('obraNome').value;
+        const clienteId = document.getElementById('obraCliente').value;
+        const inicio = document.getElementById('obraInicio').value;
+        
+        if (!nome || !clienteId) return alert('Preencha nome e cliente');
+        
+        obras.push({
+            id: Date.now(),
+            nome,
+            clienteId: parseInt(clienteId),
+            inicio,
+            status: 'em_andamento'
+        });
+        
+        salvarDados();
+        renderizarObras();
+        alert('✅ Obra criada!');
+    }
+
+    function renderizarObras() {
+        const container = document.getElementById('listaObras');
+        if (!container) return;
+        container.innerHTML = obras.filter(o => o.status !== 'finalizada').map(o => {
+            const cliente = clientes.find(c => c.id === o.clienteId);
+            return `<div class="card"><strong>${escapeHtml(o.nome)}</strong><br>👤 ${cliente ? cliente.nome : '-'}</div>`;
+        }).join('') || '<p>Nenhuma obra</p>';
+    }
+
+    function adicionarEstoque() {
+        const nome = document.getElementById('estoqueMaterial').value;
+        const quantidade = parseInt(document.getElementById('estoqueQuantidade').value);
+        const preco = parseFloat(document.getElementById('estoquePreco').value);
+        
+        if (!nome || !quantidade || !preco) return alert('Preencha todos os campos');
+        
+        const existente = estoque.find(e => e.nome === nome);
+        if (existente) {
+            existente.quantidade += quantidade;
+        } else {
+            estoque.push({ id: Date.now(), nome, quantidade, preco });
+        }
+        
+        salvarDados();
+        renderizarEstoque();
+        alert('✅ Adicionado ao estoque!');
+    }
+
+    function renderizarEstoque() {
+        const container = document.getElementById('tabelaEstoque');
+        if (!container) return;
+        container.innerHTML = `
+            <table class="tabela">
+                <tr><th>Material</th><th>Qtd</th><th>Preço</th><th>Total</th></tr>
+                ${estoque.map(e => `
+                    <tr>
+                        <td>${escapeHtml(e.nome)}</td>
+                        <td>${e.quantidade}</td>
+                        <td>R$ ${e.preco.toFixed(2)}</td>
+                        <td>R$ ${(e.quantidade * e.preco).toFixed(2)}</td>
+                    </tr>
+                `).join('')}
+            </table>
+        `;
+    }
+
+    function calcularServicoProfissional() {
+        const valorHora = parseFloat(document.getElementById('calcValorHora').value) || 0;
+        const horas = parseFloat(document.getElementById('calcHoras').value) || 0;
+        const materiais = parseFloat(document.getElementById('calcMateriais').value) || 0;
+        const total = (valorHora * horas) + materiais;
+        
+        const resultado = document.getElementById('resultadoCalculo');
+        if (resultado) {
+            resultado.innerHTML = `
+                <strong>💰 Resultado:</strong><br>
+                Mão de obra: R$ ${(valorHora * horas).toFixed(2)}<br>
+                Materiais: R$ ${materiais.toFixed(2)}<br>
+                <strong style="font-size: 1.2rem;">TOTAL: R$ ${total.toFixed(2)}</strong>
+            `;
+        }
+    }
+
+    function gerarOrcamentoProfissional() {
+        const clienteId = document.getElementById('orcClienteSelect').value;
+        const descricao = document.getElementById('orcDescricao').value;
+        const valor = parseFloat(document.getElementById('orcValor').value);
+        
+        if (!clienteId || !descricao || isNaN(valor)) {
+            alert('❌ Preencha todos os campos');
+            return;
+        }
+        
+        const cliente = clientes.find(c => c.id == clienteId);
+        const preview = document.getElementById('orcamentoPreview');
+        if (preview) {
+            preview.innerHTML = `
+                <div class="card">
+                    <h3>📄 ORÇAMENTO</h3>
+                    <p><strong>Cliente:</strong> ${cliente.nome}</p>
+                    <p><strong>Descrição:</strong> ${escapeHtml(descricao)}</p>
+                    <p><strong>Valor:</strong> R$ ${valor.toFixed(2)}</p>
+                    <p><em>Validade: 30 dias</em></p>
+                </div>
+            `;
+        }
+    }
+
+    function salvarConfiguracoes() {
+        config.nome = document.getElementById('configNome').value;
+        config.whatsapp = document.getElementById('configWhatsApp').value;
+        config.telefone = document.getElementById('configTelefone').value;
+        salvarDados();
+        alert('✅ Configurações salvas!');
+    }
+
+    function exportarDados() {
+        const data = JSON.stringify({ clientes, agenda, obras, estoque, servicos, historicoWhats, config }, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `florencio_backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('✅ Backup exportado!');
+    }
+
+    function importarDados() {
+        const file = document.getElementById('importarArquivo').files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                clientes = data.clientes || [];
+                agenda = data.agenda || [];
+                obras = data.obras || [];
+                estoque = data.estoque || [];
+                servicos = data.servicos || [];
+                historicoWhats = data.historicoWhats || [];
+                config = data.config || {};
+                salvarDados();
+                location.reload();
+            } catch(err) {
+                alert('❌ Erro ao importar');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    document.getElementById('importarArquivo')?.addEventListener('change', importarDados);
+
+    function atualizarSelects() {
+        const selects = ['agendaCliente', 'obraCliente', 'orcClienteSelect'];
+        selects.forEach(id => {
+            const select = document.getElementById(id);
+            if (select) {
+                select.innerHTML = '<option value="">Selecione</option>';
+                clientes.forEach(c => {
+                    select.innerHTML += `<option value="${c.id}">${escapeHtml(c.nome)}</option>`;
+                });
+            }
+        });
+    }
+
+    function definirDataPadrao() {
+        const hoje = new Date().toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            if (!input.value) input.value = hoje;
+        });
+    }
+
+    function escapeHtml(texto) {
+        if (!texto) return '';
+        return texto.replace(/[&<>]/g, function(m) {
+            return m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;';
+        });
+    }
+
+    function mostrar(id) {
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        atualizarDashboard();
+    }
+
+    init();
+</script>
+</body>
+</html>
